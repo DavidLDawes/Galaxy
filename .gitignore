@@ -1,1 +1,6 @@
 .idea
+/galaxy
+/galaxy.exe
+fyne-cross/
+*.test
+
