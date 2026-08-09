@@ -16,13 +16,15 @@ jobs:
           go-version: "1.22"
           cache: true
 
-      # Fyne's GL/X11 bindings are cgo and need these headers present just
-      # to compile (not only to run), even for `go build`/`go vet`/`go test`
-      # on a headless runner.
+      # Fyne's GL/X11/Wayland bindings are cgo and need these headers
+      # present just to compile (not only to run), even for
+      # `go build`/`go vet`/`go test` on a headless runner. glfw builds
+      # both its X11 and Wayland backends unconditionally, so both sets of
+      # headers are required regardless of which one actually runs.
       - name: Install Fyne build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y gcc libgl1-mesa-dev libegl1-mesa-dev xorg-dev
+          sudo apt-get install -y gcc libgl1-mesa-dev libegl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev
 
       - name: Build
         run: go build ./...
