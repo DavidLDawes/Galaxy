@@ -13,7 +13,9 @@ jobs:
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
-          go-version: "1.22"
+          # Follow go.mod's `go` directive so dependency bumps that raise
+          # the minimum Go version don't break CI.
+          go-version-file: go.mod
           cache: true
 
       # Fyne's GL/X11/Wayland bindings are cgo and need these headers
